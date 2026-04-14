@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card bg-primary text-white mb-3">
+            <div class="card-body">
+                <h5>Current Balance</h5>
+                <h2>${{ "%.2f"|format(user.balance) }}</h2>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Quick Transaction</h5>
+                <form method="POST">
+                    <div class="mb-3">
+                        <input type="number" name="amount" class="form-control" placeholder="Amount" step="0.01" required>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" name="action" value="deposit" class="btn btn-success">Deposit</button>
+                        <button type="submit" name="action" value="withdraw" class="btn btn-danger">Withdraw</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-8">
+        <div class="card mb-3">
+            <div class="card-header">Balance Trend</div>
+            <div class="card-body">
+                <canvas id="balanceChart"></canvas>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">Recent Transactions</div>
+            <div class="card-body">
+                <table class="table table-sm">
+                    <thead><tr><th>Type</th><th>Amount</th><th>Date</th></tr></thead>
+                    <tbody>
+                        {% for t in transactions %}
+                        <tr>
+                            <td><span class="badge bg-{{ 'success' if t.trans_type == 'deposit' else 'danger' }}">{{ t.trans_type }}</span></td>
+                            <td>${{ "%.2f"|format(t.amount) }}</td>
+                            <td>{{ t.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="3" class="text-center">No transactions yet</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <a href="{{ url_for('banking_bp.history') }}" class="btn btn-outline-primary btn-sm">View Full History</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
