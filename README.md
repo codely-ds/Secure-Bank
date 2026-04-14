@@ -87,38 +87,6 @@ SecureBank is a modern, full-stack banking web application built with **Python F
 
 ---
 
-## Project Structure
-```text
-BankSystem/
-├── app.py
-├── config.py
-├── requirements.txt
-├── models/
-│   ├── __init__.py
-│   ├── user.py
-│   └── transaction.py
-├── routes/
-│   ├── __init__.py
-│   ├── auth.py
-│   ├── banking.py
-│   └── admin.py
-├── utils/
-│   ├── __init__.py
-│   └── decorators.py
-├── templates/
-│   ├── base.html
-│   ├── login.html
-│   ├── register.html
-│   ├── dashboard.html
-│   ├── history.html
-│   └── admin.html
-└── static/
-    ├── css/style.css
-    └── js/chart-config.js
-```
-
----
-
 ## Requirements
 - Python 3.10+ recommended
 - pip
